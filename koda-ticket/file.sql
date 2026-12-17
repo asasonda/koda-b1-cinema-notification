@@ -7,3 +7,5 @@ create DATABASE koda_ticket
 
 
 -- select tablename, indexname, indexdef from pg_indexes WHERE schemaname = 'public' and tablename = 'tickets'
+
+-- DELETE FROM flyway_schema_history WHERE version = '2';

@@ -88,6 +88,12 @@ koda-ticket:
     min-price: 1000
     max-page-size: 100
 
+  jwt:
+    issuer: "https://auth.koda-ticket.test"
+    audience: "koda-ticket-api"
+    ttl-minutes: ${JWT_TTL_MINUTES:15}
+    secret-base64: ${JWT_SECRET_BASE64}
+    
   structured:
     format:
       console: logstash

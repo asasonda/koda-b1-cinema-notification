@@ -3,6 +3,8 @@ CREATE Table app_users(
     email VARCHAR(200) NOT NULL UNIQUE,
     password_hash VARCHAR(100) NOT NULL,
     enable BOOLEAN not NULL DEFAULT TRUE
+
+    CONSTRAINT ck_app_users_email check (email <> '' AND email = LOWER(btrim(email)))
 );
 
 CREATE Table roles(
