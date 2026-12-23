@@ -43,6 +43,10 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ProblemDetail> handleLoginUnvailable(){
         return problem(HttpStatus.SERVICE_UNAVAILABLE, "Layanan login belum tersedia");
     }
+    @ExceptionHandler(NotificationException.class)
+    public ResponseEntity<ProblemDetail> handleNotification(NotificationException e) {
+            return problem(e.getStatus(), e.getMessage());
+    }
 
     private ResponseEntity<ProblemDetail> problem(HttpStatus status, String message){
         ProblemDetail detail = ProblemDetail.forStatusAndDetail(status, message);

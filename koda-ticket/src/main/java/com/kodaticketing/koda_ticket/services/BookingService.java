@@ -65,6 +65,4 @@ public class BookingService {
         Booking savedBooking = bookingRespository.save(booking);
         return savedBooking;
     }
-
-    
 }

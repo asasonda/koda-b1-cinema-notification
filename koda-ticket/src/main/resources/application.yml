@@ -92,7 +92,7 @@ logging:
 # arahkan directori storage sebagai penyimpanan
 koda-ticket:
   notification:
-    base-url: ${NOTIFICATION_BASE_URL:http://127.0.0.1:9096}
+    base-url: ${NOTIFICATION_BASE_URL:http://127.0.0.1:9097}
     connect-timeout-ms: 300
     read-timeout-ms: 700
 
@@ -110,7 +110,7 @@ koda-ticket:
   jwt:
     issuer: "https://auth.koda-ticket.test"
     audience: "koda-ticket-api"
-    ttl-minutes: ${JWT_TTL_MINUTES:15}
+    ttl-minutes: ${JWT_TTL_MINUTES:60}
     secret-base64: ${JWT_SECRET_BASE64}
     
   structured:

@@ -6,8 +6,8 @@ POST {{base}}/api/v1/auth/register
 Content-Type: application/json
 
 {
-  "email": "yuno@gmail.com",
-  "password": "yuno123@@456789011"
+  "email": "hujan@gmail.com",
+  "password": "hujan123@@456789011"
 }
 
 
@@ -17,8 +17,8 @@ POST {{base}}/api/v1/auth/login
 Content-Type: application/json
 
 {
-    "email": "yuno@gmail.com",
-    "password": "yuno123@@456789011"
+    "email": "hujan@gmail.com",
+    "password": "hujan123@@456789011"
 }
 
 ### me

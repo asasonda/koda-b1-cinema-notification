@@ -1,0 +1,33 @@
+@base = http://localhost:9099
+@token = eyJraWQiOiJ4NWEyUzNqbUhJUG9ra1c2SGhIQlhhT1A0LUIwZ2NIeTI0YVNaQUI1US0wIiwidHlwIjoiSldUIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJodHRwczovL2F1dGgua29kYS10aWNrZXQudGVzdCIsInN1YiI6IjQiLCJhdWQiOiJrb2RhLXRpY2tldC1hcGkiLCJleHAiOjE3OTgwMTY2MDMsImlhdCI6MTc5ODAxMzAwMywicm9sZXMiOlsiQ1VTVE9NRVIiXX0.FNT9GmvzpiV6d0ogVSg1xFWHH2-XS4W7hn4a5EcRZfI
+
+### get notification berhasil
+GET {{base}}/api/v1/notifications/EVT-42
+Authorization: Bearer {{token}}
+
+### GET notification status kosong
+GET {{base}}/EVT-MISSING
+
+### GET notification 400
+GET {{base}}/EVT-400
+Authorization: Bearer {{token}}
+
+### GET notification retry 503
+GET {{base}}/EVT-503
+
+### GET notification selalu down
+GET {{base}}/EVT-DOWN
+
+### GET notification timeout
+GET {{base}}/EVT-SLOW
+
+### POST notification berhasil
+POST {{base}}/api/v1/notifications
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "eventId": "EVT-100",
+  "recipientRef": "USER-001",
+  "template": "BOOKING_CONFIRMATION"
+}
