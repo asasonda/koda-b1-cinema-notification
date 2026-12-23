@@ -97,8 +97,8 @@ koda-ticket:
     read-timeout-ms: 700
 
     ### tambahan baru
-    status-delay-ms: 5000
-    status-job-enabled: true
+    # status-delay-ms: 5000
+    # status-job-enabled: true
 
   reservation:
     job-enabled: true

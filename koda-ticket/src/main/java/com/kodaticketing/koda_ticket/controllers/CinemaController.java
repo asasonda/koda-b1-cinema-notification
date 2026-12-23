@@ -3,6 +3,7 @@ package com.kodaticketing.koda_ticket.controllers;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -37,6 +38,7 @@ public class CinemaController {
     }
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('CINEMA_ADMIN', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.CREATED)
     public CinemaResponse create(
             @Valid @RequestBody CinemaRequest request) {
@@ -44,6 +46,7 @@ public class CinemaController {
     }
 
     @PutMapping("/{id}")
+    @PreAuthorize("hasAnyRole('CINEMA_ADMIN', 'SUPER_ADMIN')")
     public CinemaResponse update(
             @PathVariable Long id,
             @Valid @RequestBody CinemaRequest request) {
@@ -51,6 +54,7 @@ public class CinemaController {
     }
 
     @DeleteMapping("/{id}")
+    @PreAuthorize("hasAnyRole('CINEMA_ADMIN', 'SUPER_ADMIN')")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
         cinemaService.delete(id);

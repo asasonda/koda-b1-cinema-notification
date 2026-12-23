@@ -1,0 +1,22 @@
+@baseUrl = http://localhost:9099
+@token = 
+
+### Create Booking - Customer
+POST {{baseUrl}}/api/v1/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "showtimeId": 1,
+    "showtimeSeatIds": [1, 2]
+}
+
+### Create Booking - Single Seat
+POST {{baseUrl}}/api/v1/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+    "showtimeId": 1,
+    "showtimeSeatIds": [3]
+}

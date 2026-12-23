@@ -2,6 +2,7 @@ package com.kodaticketing.koda_ticket.controllers;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,6 +24,7 @@ public class ShowtimeController {
     private final ShowtimeService showtimeService;
 
     @PostMapping
+    @PreAuthorize("hasAnyRole('CINEMA_ADMIN', 'SUPER_ADMIN')")
     public ResponseEntity<ShowtimeResponse> create(
         @Valid @RequestBody ShowtimeRequest request
     ) {

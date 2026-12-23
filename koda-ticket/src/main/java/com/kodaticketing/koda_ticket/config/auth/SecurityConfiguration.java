@@ -39,18 +39,22 @@ public class SecurityConfiguration {
                             .requestMatchers(HttpMethod.POST,
                                 "/api/v1/auth/register",
                                 "/api/v1/auth/login"
-                            )
-                            .permitAll()
+                            ).permitAll()
+
                             .requestMatchers(HttpMethod.GET,
                                 "/api/v1/ticket", 
                                 "/api/v1/ticket/pagination",
-                                "/api/v1/ticket/{id:[0-9]+}"
-                            )
-                            .permitAll()
-                            .requestMatchers(HttpMethod.GET, "/api/v1/auth/me")
-                            .authenticated()
-                            .anyRequest()
-                            .denyAll()
+                                "/api/v1/ticket/{id:[0-9]+}",
+                                "/api/v1/cinema/**",
+                                "/api/v1/movie/**",
+                                "/api/v1/studio/**",
+                                "/api/v1/seat/**",
+                                "/api/v1/showtime/**"
+                            ).permitAll()
+
+                            .requestMatchers(HttpMethod.GET, "/api/v1/auth/me").authenticated()
+
+                            .anyRequest().authenticated()
                         )
                 .exceptionHandling(errors -> errors.authenticationEntryPoint(new BearerTokenAuthenticationEntryPoint()))
                 .oauth2ResourceServer(resource -> resource.jwt(jwt -> jwt.jwtAuthenticationConverter(converter)))
