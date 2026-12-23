@@ -48,6 +48,4 @@ public class AccountService implements UserDetailsService {
     public Optional<UserResponse> findActive(long id){
         return users.findByIdAndEnableTrue(id).map(UserResponse::from);
     }
-
-    
 }

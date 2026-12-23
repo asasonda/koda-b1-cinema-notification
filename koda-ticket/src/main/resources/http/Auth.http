@@ -13,14 +13,25 @@ Content-Type: application/json
 
 ### test login
 # @name masuk
-POST {{base}}/api/v1/login
+POST {{base}}/api/v1/auth/login
 Content-Type: application/json
 
 {
-    "email": "noelle@gmail.com",
-    "password": "noelle123@@456789011"
+    "email": "yuno@gmail.com",
+    "password": "yuno123@@456789011"
 }
 
 ### me
-GET {{base}}/api/v1/me
-Authorization: Bearer {{daftar.response.body.$.accessToken}}
+GET {{base}}/api/v1/auth/me
+Authorization: Bearer {{masuk.response.body.$.accessToken}}
+
+### create
+POST {{base}}/api/v1/ticket
+Authorization: {{masuk.response.body.$.accessToken}}
+Content-Type: application/json
+
+{
+    "evenName": "Mpl Id",
+    "price": 80000,
+    "availableStock": 10
+}

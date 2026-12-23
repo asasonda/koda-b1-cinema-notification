@@ -17,4 +17,4 @@ CREATE Table user_roles(
     PRIMARY key (user_id, role_code)
 );
 
-INSERT into roles(code) VALUES ('CUSTOMER'), ('ADMIN');
+INSERT into roles(code) VALUES ('CUSTOMER'), ('CINEMA_ADMIN'), ('SUPER_ADMIN');

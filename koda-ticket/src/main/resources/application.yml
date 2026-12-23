@@ -17,6 +17,13 @@ spring:
       idle-timeout: 600000
       max-lifetime: 1800000
 
+  ### untuk aplication scheduling
+  task:
+    scheduling:
+      pool:
+        size: 2
+      thread-name-prefix: "schedule-"
+
   jpa:
     hibernate:
       ddl-auto: validate
@@ -84,6 +91,18 @@ logging:
 # aktifkan fitur export spring
 # arahkan directori storage sebagai penyimpanan
 koda-ticket:
+  notification:
+    base-url: ${NOTIFICATION_BASE_URL:http://127.0.0.1:9096}
+    connect-timeout-ms: 300
+    read-timeout-ms: 700
+
+    ### tambahan baru
+    status-delay-ms: 5000
+    status-job-enabled: true
+
+  reservation:
+    job-enabled: true
+    delay-ms: 15000
   ticket:
     min-price: 1000
     max-page-size: 100
